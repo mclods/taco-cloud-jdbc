@@ -1,5 +1,6 @@
 CREATE TABLE IF NOT EXISTS taco_order(
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    delivery_name VARCHAR(50) NOT NULL,
     delivery_street VARCHAR(50) NOT NULL,
     delivery_city VARCHAR(50) NOT NULL,
     delivery_state VARCHAR(50) NOT NULL,
