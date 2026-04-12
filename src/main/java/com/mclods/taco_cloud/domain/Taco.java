@@ -13,7 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Taco {
-    private String id;
+    private int id;
 
     @NotNull
     @Size(min = 5, message = "Taco name must be at least 5 characters long")

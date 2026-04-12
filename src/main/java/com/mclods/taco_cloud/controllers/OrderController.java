@@ -1,6 +1,7 @@
 package com.mclods.taco_cloud.controllers;
 
 import com.mclods.taco_cloud.domain.TacoOrder;
+import com.mclods.taco_cloud.services.OrderService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
@@ -16,6 +17,12 @@ import org.springframework.web.bind.support.SessionStatus;
 @RequestMapping("/orders")
 @SessionAttributes("tacoOrder")
 public class OrderController {
+    private final OrderService orderService;
+
+    public OrderController(OrderService orderService) {
+        this.orderService = orderService;
+    }
+
     @GetMapping("/current")
     public String showOrderForm() {
         return "orderForm";
@@ -27,6 +34,7 @@ public class OrderController {
             return "orderForm";
         }
 
+        orderService.saveOrder(tacoOrder);
         log.info("Order Submitted: {}", tacoOrder);
         sessionStatus.setComplete();
         return "redirect:/";
