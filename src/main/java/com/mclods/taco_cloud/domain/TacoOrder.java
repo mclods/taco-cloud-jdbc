@@ -8,6 +8,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.CreditCardNumber;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,6 +16,8 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class TacoOrder {
+    private String id;
+
     @NotBlank(message = "Delivery Name is required")
     private String deliveryName;
 
@@ -40,6 +43,8 @@ public class TacoOrder {
     private String ccCVV;
 
     private final List<Taco> tacos = new ArrayList<>();
+
+    private LocalDateTime orderDate;
 
     public void addTaco(Taco taco) {
         tacos.add(taco);
